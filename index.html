@@ -1,86 +1,303 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css" >
-    <title>QA Engineer Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olga Sumkina — QA engineer</title>
+<meta name="description" content="QA инженер с опытом разработки. Ручное тестирование, автоматизация на Python и TypeScript, API, Linux и Windows.">
+<meta name="theme-color" content="#000000">
+<style>
+:root{
+  --bg:#000;
+  --fg:#fff;
+  --dim:rgba(255,255,255,.62);
+  --line:rgba(255,255,255,.16);
+  --green:#00ff41;
+  --green-dim:rgba(0,255,65,.55);
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--mono);-webkit-font-smoothing:antialiased}
+::selection{background:var(--green);color:#000}
+a{color:var(--green);text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{background:var(--green);color:#000;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:46rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;font-size:.875rem;margin-bottom:5rem}
+nav a{color:var(--dim);text-decoration:none}
+nav a:hover{color:#000}
+.lang{margin-left:auto;display:flex;gap:.25rem;align-items:center;color:var(--dim)}
+.lang button{
+  font:inherit;color:var(--dim);background:none;border:1px solid var(--line);
+  padding:.1rem .6rem;cursor:pointer;border-radius:0
+}
+.lang button:hover{border-color:var(--green);color:var(--green)}
+.lang button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#000;font-weight:700}
+
+.prompt{color:var(--green);margin:0 0 .5rem;font-size:.9rem}
+h1{font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.1;margin:0 0 1.25rem;font-weight:700;letter-spacing:-.02em}
+.cursor{display:inline-block;width:.55em;height:.95em;margin-left:.15em;background:var(--green);vertical-align:-.1em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:1.1rem;max-width:38rem;margin:0 0 1.5rem}
+.facts{list-style:none;margin:0;padding:0;color:var(--dim);font-size:.9rem}
+.facts li::before{content:"> ";color:var(--green)}
+
+section{margin-top:4.5rem;scroll-margin-top:1.5rem}
+h2{font-size:1.15rem;margin:0 0 1.5rem;font-weight:700;color:var(--green)}
+h2::before{content:"## ";color:var(--green-dim)}
+h3{font-size:1rem;margin:0;font-weight:700}
+p{margin:0 0 1rem;max-width:40rem}
+.muted{color:var(--dim)}
+
+ul.plain{margin:.5rem 0 0;padding:0;list-style:none}
+ul.plain li{position:relative;padding-left:1.4rem;margin:.35rem 0;max-width:40rem}
+ul.plain li::before{content:"-";position:absolute;left:0;color:var(--green)}
+
+.entry{border-left:1px solid var(--line);padding:0 0 0 1.25rem;margin:0 0 2.5rem}
+.entry:last-child{margin-bottom:0}
+.entry.main{border-left-color:var(--green)}
+.entry .meta{color:var(--dim);font-size:.875rem;margin:.15rem 0 .75rem}
+
+dl.skills{margin:0;display:grid;grid-template-columns:1fr;gap:1.1rem}
+dl.skills div{border-top:1px solid var(--line);padding-top:.7rem}
+dl.skills dt{font-weight:700;margin-bottom:.15rem}
+dl.skills dd{margin:0;color:var(--dim)}
+@media(min-width:40rem){
+  dl.skills div{display:grid;grid-template-columns:11rem 1fr;gap:1rem}
+  dl.skills dt{margin:0}
+}
+
+.contacts{list-style:none;margin:0;padding:0}
+.contacts li{display:flex;gap:1rem;padding:.4rem 0;border-top:1px solid var(--line)}
+.contacts span{color:var(--dim);min-width:6.5rem}
+
+footer{margin-top:5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--dim);font-size:.8rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+}
+@media print{
+  html,body{background:#fff;color:#000}
+  .cursor,nav{display:none}
+  h2,.prompt,a{color:#000}
+}
+</style>
 </head>
 <body>
-    <div class="block">
-        <h1>Ольга Сумкина - Mobile QA</h1>
-        <p>Профессиональный тестировщик с опытом разработки мобильных приложений</p>
-    </div>
-    
-    <div class="block">
-        <h2>Контакты</h2>
-        <ul>
-            <li>Email: ennabow@gamil.com</li>
-            <li>Телефон: +7 (921) 438-58-02</li>
-            <li>LinkedIn: <a href="https://linkedin.com/bambooka">Linkedin</a></li>
-        </ul>
-    </div>
-    
-    <div class="block">
-        <h2>Навыки</h2>
-        <div class="skills-container">
-            <div class="skills-column">
-                <h3>Hard</h3>
-                <ul>
-                    <li>Ручное тестирование (Functional, UI, UX)</li>
-                    <li>Автоматизированное тестирование (Selenium, Playwright)</li>
-                    <li>Работа с API (Postman, Swagger)</li>
-                    <li>SQL (базовые запросы)</li>
-                    <li>Git (базовые команды)</li>
-                </ul>
-            </div>
-            <div class="skills-column">
-                <h3>Soft</h3>
-                <ul>
-                    <li>Составление тестовой документации</li>
-                    <li>Анализ требований</li>
-                    <li>Работа с баг-трекинговыми системами</li>
-                    <li>Agile методологии (Scrum, Kanban)</li>
-                    <li>Навыки командной работы</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    
-    <div class="block">
-        <h2>Портфолио</h2>
-        <ul>
-            <li>GitHub: <a href="https://github.com/ennabow" target="_blank">Ссылка на профиль</a></li>
-            <li>Примеры тест-кейсов</li>
-            <li>Примеры баг-репортов</li>
-        </ul>
-    </div>
-    
-    <div class="block">
-        <h2>Опыт работы</h2>
-        <ul>
-            <li><strong>фриланс</strong> - Тестировщик ПО (2024-по настоящее время)</li>
-            <li><strong>Topnlab</strong> - React native разработчик (2020-2024)</li>
-            <li><strong>StyleUpp</strong> - Разработчик ПО (2019-2020)</li>
-        </ul>
-    </div>
-    
-    <div class="block">
-        <h2>Дополнительно</h2>
-        <ul>
-            <li><strong>Образование:</strong></li>
-            <li>Высшее техническое(юридическое) - РАНХиГС (2016)</li>
-            <li>Средне-специальное(техническое) - СПбГУТ им. Бонч-Бруевича (2020)</li>
-            <li><strong>Языки:</strong></li>
-            <li>Русский (родной), Английский (Intermediate)</li>
+<div class="wrap">
 
-        </ul>
-        <ul>
-            <li><strong>Сертификаты:</strong></li>
-            <a href="" >Postman | </a>
-            <a href="" >SQL | </a>
-            <a href="" >Selenium</a>
-        </ul>
+<nav aria-label="Разделы">
+  <a href="#about" data-en="about">обо мне</a>
+  <a href="#skills" data-en="skills">навыки</a>
+  <a href="#experience" data-en="experience">опыт</a>
+  <a href="#education" data-en="education">образование</a>
+  <a href="#contacts" data-en="contacts">контакты</a>
+  <div class="lang" role="group" aria-label="Язык / Language">
+    <button type="button" data-lang="ru" lang="ru" aria-pressed="true">RU</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<header>
+  <p class="prompt">$ whoami</p>
+  <!-- TODO: заменить на настоящие имя и фамилию (в обоих языках) -->
+  <h1><span data-en="Olga Sumkina">Ольга Сумкина</span><span class="cursor" aria-hidden="true"></span></h1>
+  <p class="lead" data-en="QA engineer. I test software and hardware and write automation scripts. Before that I spent about four years building mobile and web apps, so I understand the code I test.">QA инженер. Тестирую программное обеспечение и железо, пишу скрипты для автоматизации. До этого около четырёх лет разрабатывала мобильные и веб-приложения, поэтому понимаю код, с которым работаю.</p>
+  <ul class="facts">
+    <li data-en="About 5 years in IT, 1 year 2 months in testing">В IT около 5 лет, в тестировании 1 год 2 месяца</li>
+    <li data-en="Windows, Linux (Astra Linux), macOS, Android, iOS">Windows, Linux (Astra Linux), macOS, Android, iOS</li>
+    <li data-en="Remote, full-time">Работаю удалённо, полная занятость</li>
+  </ul>
+</header>
+
+<main>
+
+<section id="about">
+  <h2 data-en="About">Обо мне</h2>
+  <p data-en="I test web interfaces, desktop applications, sound drivers and specialized hardware. I maintain test documentation, find and describe bugs, and verify fixes and new features.">Тестирую веб-интерфейсы, десктопные приложения, звуковые драйверы и специализированное оборудование. Веду тестовую документацию, ищу и описываю баги, проверяю исправления и новые функции.</p>
+  <p data-en="I automate routine work with bash and Python scripts. I find a common language with developers quickly: I wrote JavaScript and TypeScript myself and know how the process works from the inside.">Рутину автоматизирую скриптами на bash и Python. Общий язык с разработчиками нахожу быстро: сама писала на JavaScript и TypeScript и знаю, как устроен процесс изнутри.</p>
+  <p data-en="I have worked in teams of 3 to 30+ people alongside developers, analysts, designers, technical writers and support.">Работала в командах от 3 до 30+ человек вместе с разработчиками, аналитиками, дизайнерами, техническими писателями и техподдержкой.</p>
+</section>
+
+<section id="skills">
+  <h2 data-en="Skills">Навыки</h2>
+  <dl class="skills">
+    <div>
+      <dt data-en="Testing">Тестирование</dt>
+      <dd data-en="manual, functional, regression, smoke, exploratory; test design">ручное, функциональное, регрессионное, smoke, исследовательское; тест-дизайн</dd>
     </div>
+    <div>
+      <dt data-en="Documentation">Документация</dt>
+      <dd data-en="checklists, test cases, bug reports, test plans">чек-листы, тест-кейсы, баг-репорты, тест-планы</dd>
+    </div>
+    <div>
+      <dt data-en="API and data">API и данные</dt>
+      <dd data-en="Postman, Swagger, SQL (SELECT, WHERE, JOIN)">Postman, Swagger, SQL (SELECT, WHERE, JOIN)</dd>
+    </div>
+    <div>
+      <dt data-en="Automation">Автоматизация</dt>
+      <dd data-en="Playwright, Selenium, Python, bash, TypeScript, JavaScript">Playwright, Selenium, Python, bash, TypeScript, JavaScript</dd>
+    </div>
+    <div>
+      <dt data-en="Tools">Инструменты</dt>
+      <dd data-en="Jira, Confluence, Redmine, Git, GitHub, GitLab, Docker">Jira, Confluence, Redmine, Git, GitHub, GitLab, Docker</dd>
+    </div>
+    <div>
+      <dt data-en="Platforms">Платформы</dt>
+      <dd data-en="Windows, Linux, macOS, Android and iOS (Android Studio and Xcode emulators), Fitbit smartwatches">Windows, Linux, macOS, Android и iOS (эмуляторы Android Studio и Xcode), умные часы Fitbit</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="experience">
+  <h2 data-en="Experience">Опыт работы</h2>
+
+  <article class="entry main">
+    <h3 data-en="QA engineer, Tract-Soft">Инженер-тестировщик, Tract-Soft</h3>
+    <p class="meta" data-en="August 2025 — September 2026 (1 year 2 months), Saint Petersburg, remote">август 2025 — сентябрь 2026 (1 год 2 месяца), Санкт-Петербург, удалённо</p>
+    <p data-en="Testing radio broadcasting software: Windows, Astra Linux, sound drivers, web interfaces of applications.">Тестирование программного обеспечения для радиовещания: Windows, Astra Linux, звуковые драйверы, веб-интерфейсы приложений.</p>
+    <ul class="plain">
+      <li data-en="Worked with bugs, bugfixes and new features in Redmine">Работа с багами, багфиксами и новыми функциями в Redmine</li>
+      <li data-en="Maintained test documentation in DoQA">Ведение тестовой документации в DoQA</li>
+      <li data-en="Wrote bash and Python scripts to set up the test stand">Скрипты на bash и Python для настройки тестового стенда</li>
+      <li data-en="Set up test and demo environments">Настройка тестовых и демонстрационных окружений</li>
+      <li data-en="Collaborated with developers, an analyst, a technical writer and technical support">Взаимодействие с разработчиками, аналитиком, техническим писателем и техподдержкой</li>
+      <li data-en="Took part in building work processes">Участие в построении рабочих процессов</li>
+      <li data-en="Supported colleagues and suggested ways to improve the testing department's work">Поддержка коллег и предложения по оптимизации работы отдела тестирования</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3 data-en="Development, 4+ years">Разработка, 4+ года</h3>
+    <p class="meta" data-en="React Native, frontend, smartwatch watch faces">React Native, фронтенд, циферблаты для умных часов</p>
+    <p data-en="Commercial development experience: React Native mobile apps, smartwatch watch faces, frontend. I covered the whole process from writing code and testing to publishing apps for more than 10,000 users.">Коммерческий опыт разработки: мобильные приложения на React Native, циферблаты для умных часов, фронтенд. Вела процесс от написания кода и тестирования до публикации приложений для более 10 000 пользователей.</p>
+    <p class="muted" data-en="Stack: JavaScript, TypeScript, React, Redux, REST API, WebSocket, Firebase, Jest.">Стек: JavaScript, TypeScript, React, Redux, REST API, WebSocket, Firebase, Jest.</p>
+  </article>
+
+  <article class="entry">
+    <h3 data-en="React Native developer, StyleUpp">React Native разработчик, StyleUpp</h3>
+    <p class="meta" data-en="August 2019 — March 2020 (8 months), Saint Petersburg, remote">август 2019 — март 2020 (8 месяцев), Санкт-Петербург, удалённо</p>
+    <ul class="plain">
+      <li data-en="Built a React Native mobile app: a catalog of Fitbit watch faces">Разработка мобильного приложения на React Native: каталог циферблатов Fitbit</li>
+      <li data-en="Worked in a team of 30+: frontend, backend, testers, designers, support">Работа в команде 30+ человек: фронтенд, бэкенд, тестировщики, дизайнеры, техподдержка</li>
+    </ul>
+  </article>
+</section>
+
+<section id="education">
+  <h2 data-en="Education and courses">Образование и курсы</h2>
+
+  <article class="entry">
+    <h3 data-en="Bonch-Bruevich Saint Petersburg State University of Telecommunications">Санкт-Петербургский государственный университет телекоммуникаций им. М.А. Бонч-Бруевича</h3>
+    <p class="meta" data-en="secondary vocational education, 2020">среднее специальное, 2020</p>
+    <p data-en="Faculty of Communication Networks, Switching Systems and Computer Engineering. Applied Mathematics and Computer Science (mathematician, systems programmer).">Факультет сетей связи, систем коммутации и вычислительной техники. Прикладная математика и информатика (математик, системный программист).</p>
+  </article>
+
+  <article class="entry">
+    <h3 data-en="RANEPA under the President of the Russian Federation">РАНХиГС при Президенте РФ</h3>
+    <p class="meta" data-en="higher education, 2016">высшее, 2016</p>
+    <p data-en="Faculty of Law, state and legal profile.">Юридический факультет, государственно-правовой профиль.</p>
+  </article>
+
+  <article class="entry">
+    <h3 data-en="Courses">Курсы</h3>
+    <ul class="plain">
+      <li data-en="JavaScript Frontend development, EPAM, 2019">JavaScript Frontend development, EPAM, 2019</li>
+      <li data-en="Mobile Web Specialist, Udacity Nanodegree, 2018">Mobile Web Specialist, Udacity Nanodegree, 2018</li>
+      <li data-en="English: Chicaga (2023), English Effect (2020), Oxford (2018)">Английский язык: Chicaga (2023), English Effect (2020), Oxford (2018)</li>
+    </ul>
+  </article>
+</section>
+
+<section id="languages">
+  <h2 data-en="Languages">Языки</h2>
+  <ul class="plain">
+    <li data-en="Russian: native">Русский: родной</li>
+    <li data-en="English: B1, reading documentation and written communication">Английский: B1, чтение документации и переписка</li>
+  </ul>
+</section>
+
+<section id="contacts">
+  <h2 data-en="Contacts">Контакты</h2>
+  <!-- TODO: заменить ссылки и адреса на свои -->
+  <ul class="contacts">
+    <li><span>email</span><a href="ennabow@gmail.com">ennabow@gmail.com</a></li>
+    <li><span>telegram</span><a href="https://t.me/bambooka">@bambooka</a></li>
+    <li><span>github</span><a href="https://github.com/ennabow">github.com/ennabow</a></li>
+    <li><span>hh.ru</span><a href="https://hh.ru/resume/c9423be7ff0e99316a0039ed1f39546b337546" data-en="resume link">ссылка на резюме</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer data-en="QA engineer. Remote.">QA инженер. Удалённо.</footer>
+
+</div>
+
+<script>
+(function () {
+  var meta = {
+    ru: {
+      title: "Имя Фамилия — QA инженер",
+      desc: "QA инженер с опытом разработки. Ручное тестирование, автоматизация на Python и TypeScript, API, Linux и Windows.",
+      nav: "Разделы"
+    },
+    en: {
+      title: "First Last — QA Engineer",
+      desc: "QA engineer with a development background. Manual testing, automation in Python and TypeScript, API, Linux and Windows.",
+      nav: "Sections"
+    }
+  };
+
+  var nodes = document.querySelectorAll("[data-en]");
+  for (var i = 0; i < nodes.length; i++) {
+    nodes[i].setAttribute("data-ru", nodes[i].textContent.trim());
+  }
+
+  var buttons = document.querySelectorAll(".lang button");
+  var descTag = document.querySelector('meta[name="description"]');
+  var navTag = document.querySelector("nav");
+
+  function apply(lang) {
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = nodes[i].getAttribute("data-" + lang);
+    }
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].setAttribute("aria-pressed", String(buttons[j].getAttribute("data-lang") === lang));
+    }
+    document.documentElement.lang = lang;
+    document.title = meta[lang].title;
+    descTag.setAttribute("content", meta[lang].desc);
+    navTag.setAttribute("aria-label", meta[lang].nav);
+  }
+
+  function save(lang) {
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  function initial() {
+    var fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl === "ru" || fromUrl === "en") return fromUrl;
+    var stored = null;
+    try { stored = localStorage.getItem("lang"); } catch (e) {}
+    if (stored === "ru" || stored === "en") return stored;
+    return (navigator.language || "ru").slice(0, 2).toLowerCase() === "ru" ? "ru" : "en";
+  }
+
+  for (var k = 0; k < buttons.length; k++) {
+    buttons[k].addEventListener("click", function () {
+      var lang = this.getAttribute("data-lang");
+      apply(lang);
+      save(lang);
+    });
+  }
+
+  var start = initial();
+  if (start !== "ru") apply(start);
+})();
+</script>
 </body>
 </html>
